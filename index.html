@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sting — Insect Allergy Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf8ee;
+    --bg-2: #f5ecd9;
+    --ink: #1f1a14;
+    --muted: #76695a;
+    --line: #2a241c;
+    --accent: #d94e2c;
+    --honey: #f1b836;
+    --leaf: #5d8a4a;
+    --soft: #f6e1b8;
+    --forest: #2d5a3d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: #00b140;
+  }
+
+  .phone {
+    width: 390px;
+    height: 844px;
+    max-height: calc(100vh - 40px);
+    background: var(--bg);
+    border-radius: 42px;
+    overflow: hidden;
+    position: relative;
+    color: var(--ink);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Subtle paper texture */
+  .phone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0 0.08 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Header */
+  .header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 22px 24px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 30;
+    background: var(--bg);
+    border-bottom: 1px solid rgba(42, 36, 28, 0.08);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+    background: var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .logo-name {
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .logo-name .sub {
+    display: block;
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .step-pill {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 5px 10px;
+    border: 1px solid rgba(42, 36, 28, 0.18);
+    border-radius: 100px;
+  }
+  .step-pill .accent { color: var(--accent); }
+
+  /* Screen container */
+  .screen {
+    position: absolute;
+    top: 70px; left: 0; right: 0; bottom: 0;
+    padding: 24px 24px 28px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .screen.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .screen { scrollbar-width: none; }
+
+  /* ============ STEP 1 — INTRO ============ */
+  .intro-art {
+    height: 220px;
+    position: relative;
+    margin: -8px -10px 0;
+  }
+
+  .bee-svg, .wasp-svg, .ant-svg {
+    position: absolute;
+  }
+
+  .bee-svg {
+    top: 30px;
+    left: 30px;
+    animation: float-bee 4s ease-in-out infinite;
+  }
+  @keyframes float-bee {
+    0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+    50% { transform: translate(8px, -10px) rotate(-4deg); }
+  }
+
+  .wasp-svg {
+    top: 80px;
+    right: 20px;
+    animation: float-wasp 5s ease-in-out infinite;
+  }
+  @keyframes float-wasp {
+    0%, 100% { transform: translate(0, 0) rotate(12deg); }
+    50% { transform: translate(-10px, 8px) rotate(6deg); }
+  }
+
+  .ant-svg {
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: crawl 6s ease-in-out infinite;
+  }
+  @keyframes crawl {
+    0%, 100% { transform: translateX(-60%); }
+    50% { transform: translateX(-40%); }
+  }
+
+  /* Wing flap for bee/wasp */
+  .wing {
+    transform-origin: 50% 100%;
+    animation: flap 0.18s ease-in-out infinite alternate;
+  }
+  @keyframes flap {
+    from { transform: scaleY(1) skewX(0deg); }
+    to { transform: scaleY(0.7) skewX(8deg); }
+  }
+
+  .eyebrow {
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .hero-title {
+    margin-top: 12px;
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .hero-title .italic {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 320px;
+  }
+
+  /* Quick facts */
+  .facts {
+    margin-top: 18px;
+    display: flex;
+    gap: 8px;
+  }
+  .fact {
+    flex: 1;
+    background: var(--bg-2);
+    border-radius: 14px;
+    padding: 11px 12px;
+    border: 1px solid rgba(42, 36, 28, 0.06);
+  }
+  .fact .num {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .fact .lbl {
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.3;
+    font-weight: 500;
+  }
+
+  /* Continue */
+  .next-btn {
+    margin-top: auto;
+    padding: 16px 22px;
+    background: var(--forest);
+    color: var(--bg);
+    border: none;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+    width: 100%;
+  }
+  .next-btn:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+  .next-btn .arrow {
+    width: 28px;
+    height: 28px;
+    background: var(--bg);
+    color: var(--forest);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: transform 0.3s;
+  }
+  .next-btn:hover .arrow { transform: translateX(3px); }
+
+  /* ============ STEP 2 — IDENTIFY ============ */
+  .step-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .step-title .italic { font-style: italic; color: var(--accent); }
+
+  .step-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    max-width: 320px;
+  }
+
+  .insect-grid {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .insect-card {
+    background: var(--bg-2);
+    border: 1px solid rgba(42, 36, 28, 0.08);
+    border-radius: 16px;
+    padding: 14px 12px 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .insect-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--ink);
+  }
+  .insect-card.selected {
+    background: var(--forest);
+    color: var(--bg);
+    border-color: var(--forest);
+  }
+  .insect-card.selected .insect-name { color: var(--bg); }
+  .insect-card.selected .insect-meta { color: rgba(253, 248, 238, 0.65); }
+  .insect-card.selected .insect-art { filter: brightness(1.4); }
+
+  .insect-art {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .insect-art svg {
+    transition: transform 0.3s ease;
+  }
+  .insect-card:hover .insect-art svg {
+    transform: scale(1.08) rotate(-4deg);
+  }
+
+  .insect-name {
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .insect-meta {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .severity {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 2px;
+  }
+  .severity .pip {
+    width: 5px;
+    height: 5px;
+    background: rgba(42, 36, 28, 0.2);
+    border-radius: 50%;
+  }
+  .severity .pip.on { background: var(--accent); }
+  .insect-card.selected .severity .pip { background: rgba(253, 248, 238, 0.25); }
+  .insect-card.selected .severity .pip.on { background: var(--honey); }
+
+  /* ============ STEP 3 — REACTION ============ */
+  .body-art {
+    margin-top: 16px;
+    height: 220px;
+    background: var(--bg-2);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .reaction-rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 120px;
+    transform: translate(-50%, -50%);
+  }
+  .reaction-rings circle {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 0;
+    animation: ring-pulse 2.5s ease-out infinite;
+  }
+  .reaction-rings circle:nth-child(1) { animation-delay: 0s; }
+  .reaction-rings circle:nth-child(2) { animation-delay: 0.6s; }
+  .reaction-rings circle:nth-child(3) { animation-delay: 1.2s; }
+  @keyframes ring-pulse {
+    0% { r: 12; opacity: 0.7; stroke-width: 2; }
+    100% { r: 60; opacity: 0; stroke-width: 0.5; }
+  }
+
+  .sting-mark {
+    position: relative;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px rgba(217, 78, 44, 0.2);
+    animation: sting-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes sting-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 6px rgba(217, 78, 44, 0.2); }
+    50% { transform: scale(1.15); box-shadow: 0 0 0 12px rgba(217, 78, 44, 0.1); }
+  }
+
+  .symptom-list {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .symptom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg-2);
+    border-radius: 14px;
+    border: 1px solid rgba(42, 36, 28, 0.06);
+    opacity: 0;
+    transform: translateX(-12px);
+    animation: slide-in 0.5s ease forwards;
+  }
+  .symptom:nth-child(1) { animation-delay: 0.1s; }
+  .symptom:nth-child(2) { animation-delay: 0.25s; }
+  .symptom:nth-child(3) { animation-delay: 0.4s; }
+  .symptom:nth-child(4) { animation-delay: 0.55s; }
+  @keyframes slide-in {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .symptom .badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .symptom.warn .badge { background: var(--honey); color: var(--ink); }
+  .symptom .text {
+    flex: 1;
+  }
+  .symptom .text .t {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .symptom .text .d {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.3;
+    font-weight: 500;
+  }
+
+  /* Severity callout */
+  .alert-card {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: var(--forest);
+    color: var(--bg);
+    border-radius: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .alert-card .icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 18px;
+    color: white;
+  }
+  .alert-card .body {
+    flex: 1;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .alert-card .body .label {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 9px;
+    color: var(--honey);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .nav-row {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    gap: 8px;
+  }
+  .back-btn {
+    padding: 14px 20px;
+    background: transparent;
+    color: var(--forest);
+    border: 1.5px solid var(--forest);
+    border-radius: 100px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .back-btn:hover {
+    background: var(--forest);
+    color: var(--bg);
+  }
+  .nav-row .next-btn { margin-top: 0; flex: 1; }
+
+  /* Progress dots */
+  .dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    padding-top: 12px;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(42, 36, 28, 0.2);
+    transition: all 0.3s;
+  }
+  .dot.active {
+    background: var(--accent);
+    width: 22px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-mark">s</div>
+      <div class="logo-name">
+        Sting
+        <span class="sub">Insect Allergy Guide</span>
+      </div>
+    </div>
+    <div class="step-pill">Step <span class="accent" id="stepNum">1</span> / 3</div>
+  </div>
+
+  <!-- ===================== STEP 1 ===================== -->
+  <div class="screen active" id="screen1">
+
+    <!-- Animated insect art -->
+    <div class="intro-art">
+      <!-- Honeybee -->
+      <svg class="bee-svg" width="110" height="80" viewBox="0 0 110 80" xmlns="http://www.w3.org/2000/svg">
+        <!-- wings -->
+        <ellipse class="wing" cx="42" cy="22" rx="22" ry="14" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.85"/>
+        <ellipse class="wing" cx="62" cy="20" rx="20" ry="13" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.85" style="animation-delay: 0.04s"/>
+        <!-- body -->
+        <ellipse cx="55" cy="48" rx="32" ry="18" fill="#f1b836" stroke="#2a241c" stroke-width="2"/>
+        <!-- stripes -->
+        <path d="M 38 35 Q 40 50 44 60" stroke="#2a241c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 54 32 Q 56 50 58 64" stroke="#2a241c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 70 34 Q 72 50 74 60" stroke="#2a241c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- head -->
+        <circle cx="26" cy="50" r="11" fill="#2a241c"/>
+        <!-- antennae -->
+        <path d="M 22 42 Q 18 32 14 30" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 28 41 Q 26 30 22 26" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="14" cy="30" r="1.8" fill="#2a241c"/>
+        <circle cx="22" cy="26" r="1.8" fill="#2a241c"/>
+        <!-- eye -->
+        <circle cx="22" cy="48" r="2.2" fill="#fdf8ee"/>
+        <!-- stinger -->
+        <path d="M 87 48 L 96 50 L 87 52 Z" fill="#2a241c"/>
+      </svg>
+
+      <!-- Wasp -->
+      <svg class="wasp-svg" width="100" height="70" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+        <ellipse class="wing" cx="38" cy="20" rx="18" ry="11" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.85"/>
+        <ellipse class="wing" cx="55" cy="18" rx="17" ry="10" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.85" style="animation-delay: 0.05s"/>
+        <!-- thorax -->
+        <ellipse cx="35" cy="42" rx="14" ry="10" fill="#2a241c"/>
+        <!-- waist (the wasp tell) -->
+        <rect x="46" y="40" width="6" height="4" fill="#2a241c"/>
+        <!-- abdomen with sharp stripes -->
+        <ellipse cx="68" cy="42" rx="20" ry="12" fill="#f1b836" stroke="#2a241c" stroke-width="2"/>
+        <path d="M 56 35 L 58 50" stroke="#2a241c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 66 33 L 68 52" stroke="#2a241c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 76 35 L 78 50" stroke="#2a241c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- head -->
+        <circle cx="20" cy="44" r="9" fill="#2a241c"/>
+        <path d="M 16 36 Q 12 26 9 24" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 22 35 Q 21 25 19 22" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="9" cy="24" r="1.5" fill="#2a241c"/>
+        <circle cx="19" cy="22" r="1.5" fill="#2a241c"/>
+        <circle cx="17" cy="42" r="1.8" fill="#fdf8ee"/>
+        <!-- stinger -->
+        <path d="M 88 42 L 98 44 L 88 46 Z" fill="#2a241c"/>
+      </svg>
+
+      <!-- Ant -->
+      <svg class="ant-svg" width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+        <!-- body segments -->
+        <circle cx="30" cy="22" r="9" fill="#2a241c"/>
+        <circle cx="55" cy="22" r="7" fill="#2a241c"/>
+        <ellipse cx="82" cy="22" rx="12" ry="8" fill="#2a241c"/>
+        <!-- legs -->
+        <path d="M 26 28 Q 24 36 20 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 30 30 L 30 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 34 28 Q 36 36 40 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 50 26 Q 48 34 44 36" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 60 26 Q 62 34 66 36" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 78 28 Q 76 36 72 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 86 28 Q 88 36 92 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- antennae -->
+        <path d="M 25 16 Q 20 8 16 6" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 30 14 Q 28 6 25 3" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="16" cy="6" r="1.5" fill="#2a241c"/>
+        <circle cx="25" cy="3" r="1.5" fill="#2a241c"/>
+        <!-- eye -->
+        <circle cx="27" cy="20" r="1.5" fill="#fdf8ee"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow">Bites · Stings · Allergic reactions</div>
+    <h1 class="hero-title">
+      A small bite,<br>
+      a <span class="italic">big</span> reaction.
+    </h1>
+    <p class="hero-sub">
+      Most insect stings cause a quick sting and a small bump. But for some people, the body answers louder. Learn what to look for, in three short steps.
+    </p>
+
+    <div class="facts">
+      <div class="fact">
+        <div class="num">3 %</div>
+        <div class="lbl">Of adults react severely</div>
+      </div>
+      <div class="fact">
+        <div class="num">5<span style="font-size:14px">min</span></div>
+        <div class="lbl">Reactions can begin</div>
+      </div>
+      <div class="fact">
+        <div class="num">7</div>
+        <div class="lbl">Common culprits</div>
+      </div>
+    </div>
+
+    <button class="next-btn" onclick="goStep(2)">
+      <span>Identify the insect</span>
+      <span class="arrow">→</span>
+    </button>
+
+    <div class="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- ===================== STEP 2 ===================== -->
+  <div class="screen" id="screen2">
+    <h2 class="step-title">Which one <span class="italic">stung</span> you?</h2>
+    <p class="step-sub">Tap the insect that matches. Severity dots show typical reaction strength.</p>
+
+    <div class="insect-grid">
+      <!-- Honeybee -->
+      <button class="insect-card" onclick="selectInsect(this)">
+        <div class="severity">
+          <span class="pip on"></span><span class="pip on"></span><span class="pip"></span>
+        </div>
+        <div class="insect-art">
+          <svg width="80" height="60" viewBox="0 0 110 80" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="wing" cx="42" cy="22" rx="22" ry="14" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.8"/>
+            <ellipse class="wing" cx="62" cy="20" rx="20" ry="13" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.8" style="animation-delay:.04s"/>
+            <ellipse cx="55" cy="48" rx="32" ry="18" fill="#f1b836" stroke="#2a241c" stroke-width="2"/>
+            <path d="M 38 35 Q 40 50 44 60" stroke="#2a241c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M 54 32 Q 56 50 58 64" stroke="#2a241c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M 70 34 Q 72 50 74 60" stroke="#2a241c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <circle cx="26" cy="50" r="11" fill="#2a241c"/>
+            <circle cx="22" cy="48" r="2.2" fill="#fdf8ee"/>
+            <path d="M 87 48 L 96 50 L 87 52 Z" fill="#2a241c"/>
+          </svg>
+        </div>
+        <div class="insect-name">Honeybee</div>
+        <div class="insect-meta">Leaves stinger behind</div>
+      </button>
+
+      <!-- Wasp -->
+      <button class="insect-card" onclick="selectInsect(this)">
+        <div class="severity">
+          <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+        </div>
+        <div class="insect-art">
+          <svg width="80" height="55" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="wing" cx="38" cy="20" rx="18" ry="11" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.8"/>
+            <ellipse class="wing" cx="55" cy="18" rx="17" ry="10" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.8" style="animation-delay:.05s"/>
+            <ellipse cx="35" cy="42" rx="14" ry="10" fill="#2a241c"/>
+            <rect x="46" y="40" width="6" height="4" fill="#2a241c"/>
+            <ellipse cx="68" cy="42" rx="20" ry="12" fill="#f1b836" stroke="#2a241c" stroke-width="2"/>
+            <path d="M 56 35 L 58 50" stroke="#2a241c" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M 66 33 L 68 52" stroke="#2a241c" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M 76 35 L 78 50" stroke="#2a241c" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="44" r="9" fill="#2a241c"/>
+            <circle cx="17" cy="42" r="1.8" fill="#fdf8ee"/>
+            <path d="M 88 42 L 98 44 L 88 46 Z" fill="#2a241c"/>
+          </svg>
+        </div>
+        <div class="insect-name">Wasp</div>
+        <div class="insect-meta">Can sting many times</div>
+      </button>
+
+      <!-- Hornet -->
+      <button class="insect-card" onclick="selectInsect(this)">
+        <div class="severity">
+          <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+        </div>
+        <div class="insect-art">
+          <svg width="80" height="55" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="wing" cx="38" cy="20" rx="20" ry="12" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.8"/>
+            <ellipse class="wing" cx="58" cy="18" rx="19" ry="11" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.5" opacity="0.8" style="animation-delay:.05s"/>
+            <ellipse cx="35" cy="42" rx="15" ry="11" fill="#d94e2c"/>
+            <rect x="48" y="40" width="5" height="4" fill="#2a241c"/>
+            <ellipse cx="70" cy="42" rx="22" ry="13" fill="#d94e2c" stroke="#2a241c" stroke-width="2"/>
+            <path d="M 58 34 L 60 51" stroke="#2a241c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M 70 32 L 72 53" stroke="#2a241c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M 82 34 L 84 51" stroke="#2a241c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="44" r="10" fill="#2a241c"/>
+            <circle cx="17" cy="42" r="2" fill="#fdf8ee"/>
+            <path d="M 92 42 L 100 44 L 92 46 Z" fill="#2a241c"/>
+          </svg>
+        </div>
+        <div class="insect-name">Hornet</div>
+        <div class="insect-meta">Largest, most painful</div>
+      </button>
+
+      <!-- Fire ant -->
+      <button class="insect-card" onclick="selectInsect(this)">
+        <div class="severity">
+          <span class="pip on"></span><span class="pip on"></span><span class="pip"></span>
+        </div>
+        <div class="insect-art">
+          <svg width="90" height="50" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="22" r="9" fill="#d94e2c"/>
+            <circle cx="55" cy="22" r="7" fill="#d94e2c"/>
+            <ellipse cx="82" cy="22" rx="12" ry="8" fill="#d94e2c" stroke="#2a241c" stroke-width="1.5"/>
+            <path d="M 26 28 Q 24 36 20 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 30 30 L 30 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 34 28 Q 36 36 40 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 50 26 Q 48 34 44 36" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 60 26 Q 62 34 66 36" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 78 28 Q 76 36 72 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 86 28 Q 88 36 92 38" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 25 16 Q 20 8 16 6" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 30 14 Q 28 6 25 3" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <circle cx="27" cy="20" r="1.5" fill="#fdf8ee"/>
+          </svg>
+        </div>
+        <div class="insect-name">Fire ant</div>
+        <div class="insect-meta">Cluster of bites</div>
+      </button>
+
+      <!-- Mosquito -->
+      <button class="insect-card" onclick="selectInsect(this)">
+        <div class="severity">
+          <span class="pip on"></span><span class="pip"></span><span class="pip"></span>
+        </div>
+        <div class="insect-art">
+          <svg width="80" height="60" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+            <ellipse class="wing" cx="35" cy="20" rx="16" ry="10" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.2" opacity="0.7"/>
+            <ellipse class="wing" cx="50" cy="18" rx="15" ry="9" fill="#fdf8ee" stroke="#2a241c" stroke-width="1.2" opacity="0.7" style="animation-delay:.04s"/>
+            <ellipse cx="50" cy="48" rx="22" ry="6" fill="#5d8a4a" stroke="#2a241c" stroke-width="1.8"/>
+            <circle cx="28" cy="48" r="6" fill="#2a241c"/>
+            <!-- proboscis -->
+            <line x1="22" y1="50" x2="6" y2="58" stroke="#2a241c" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- legs (long, dangly) -->
+            <path d="M 38 52 Q 32 64 28 72" stroke="#2a241c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M 50 52 Q 50 66 50 74" stroke="#2a241c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M 60 52 Q 66 64 72 72" stroke="#2a241c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M 42 50 Q 38 60 34 66" stroke="#2a241c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M 56 50 Q 60 60 66 66" stroke="#2a241c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="insect-name">Mosquito</div>
+        <div class="insect-meta">Itchy welt</div>
+      </button>
+
+      <!-- Tick -->
+      <button class="insect-card" onclick="selectInsect(this)">
+        <div class="severity">
+          <span class="pip on"></span><span class="pip on"></span><span class="pip"></span>
+        </div>
+        <div class="insect-art">
+          <svg width="80" height="55" viewBox="0 0 80 55" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="42" cy="30" rx="22" ry="16" fill="#76695a" stroke="#2a241c" stroke-width="2"/>
+            <path d="M 28 22 Q 30 30 28 38" stroke="#2a241c" stroke-width="1.5" fill="none"/>
+            <path d="M 42 18 Q 44 30 42 42" stroke="#2a241c" stroke-width="1.5" fill="none"/>
+            <circle cx="14" cy="30" r="6" fill="#2a241c"/>
+            <!-- legs -->
+            <path d="M 14 26 Q 8 22 4 18" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 14 30 Q 6 30 2 30" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 14 34 Q 8 38 4 42" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 22 24 Q 18 18 14 14" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M 22 36 Q 18 42 14 46" stroke="#2a241c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="insect-name">Tick</div>
+        <div class="insect-meta">Stays attached</div>
+      </button>
+    </div>
+
+    <div class="nav-row">
+      <button class="back-btn" onclick="goStep(1)">←</button>
+      <button class="next-btn" onclick="goStep(3)">
+        <span>See the reaction</span>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <div class="dots">
+      <span class="dot"></span>
+      <span class="dot active"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+
+  <!-- ===================== STEP 3 ===================== -->
+  <div class="screen" id="screen3">
+    <h2 class="step-title">How the body <span class="italic">responds</span>.</h2>
+
+    <div class="body-art">
+      <svg class="reaction-rings" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="12"/>
+        <circle cx="60" cy="60" r="12"/>
+        <circle cx="60" cy="60" r="12"/>
+      </svg>
+      <div class="sting-mark"></div>
+    </div>
+
+    <div class="symptom-list">
+      <div class="symptom">
+        <div class="badge">a</div>
+        <div class="text">
+          <div class="t">Local swelling &amp; redness</div>
+          <div class="d">Within minutes — usually harmless</div>
+        </div>
+      </div>
+      <div class="symptom">
+        <div class="badge">b</div>
+        <div class="text">
+          <div class="t">Itching &amp; warmth</div>
+          <div class="d">Histamine response, fades in hours</div>
+        </div>
+      </div>
+      <div class="symptom warn">
+        <div class="badge">c</div>
+        <div class="text">
+          <div class="t">Hives away from sting site</div>
+          <div class="d">Sign of systemic reaction — watch closely</div>
+        </div>
+      </div>
+      <div class="symptom warn">
+        <div class="badge">d</div>
+        <div class="text">
+          <div class="t">Trouble breathing or swallowing</div>
+          <div class="d">Possible anaphylaxis — call emergency now</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-card">
+      <div class="icon">!</div>
+      <div class="body">
+        <span class="label">When to seek help</span>
+        If symptoms spread beyond the sting site, breathing changes, or you've had severe reactions before — use an EpiPen if prescribed and call emergency services immediately.
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="back-btn" onclick="goStep(2)">←</button>
+      <button class="next-btn" onclick="goStep(1)">
+        <span>Start over</span>
+        <span class="arrow">↻</span>
+      </button>
+    </div>
+
+    <div class="dots">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot active"></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function goStep(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen' + n).classList.add('active');
+    document.getElementById('stepNum').textContent = n;
+    // re-trigger symptom animations on step 3
+    if (n === 3) {
+      const list = document.querySelector('#screen3 .symptom-list');
+      if (list) {
+        const html = list.innerHTML;
+        list.innerHTML = '';
+        list.offsetHeight; // force reflow
+        list.innerHTML = html;
+      }
+    }
+    // scroll screen to top
+    document.getElementById('screen' + n).scrollTop = 0;
+  }
+
+  function selectInsect(card) {
+    document.querySelectorAll('.insect-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+  }
+</script>
+
+</body>
+</html>
